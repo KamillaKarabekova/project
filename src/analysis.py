@@ -1,15 +1,6 @@
-import csv
 import os
-
 import numpy as np
-
-def read_source(file_path):
-    rows = []
-    with open(file_path, "r", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            rows.append(row)
-    return rows
+from load_data import read_source
 
 def mean(values):
     return sum(values) / len(values)
@@ -82,3 +73,4 @@ if __name__ == "__main__":
     for line in lines:
         print(line)
     print("Сохранено в results/answers.txt")
+
