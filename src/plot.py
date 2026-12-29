@@ -1,3 +1,4 @@
+# Построение 4 графиков по данным погоды (data/source.csv)
 import csv
 import os
 import matplotlib.pyplot as plt
