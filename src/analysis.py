@@ -28,6 +28,10 @@ def count_rainy_days(rows):
             count += 1
     return count
 
+def mean_temp_amplitude(rows):
+    diffs = [float(r["temperature_max"]) - float(r["temperature_mean"]) for r in rows]
+    return mean(diffs)
+
 if __name__ == "__main__":
     rows = read_source("data/source.csv")
 
@@ -37,6 +41,7 @@ if __name__ == "__main__":
     warmest_month = max(months_rostov, key=months_rostov.get)
     diff = city_means["Сочи"] - city_means["Мурманск"]
     rainy = count_rainy_days(rows)
+    avg_amp = mean_temp_amplitude(rows)
 
     lines = []
     lines.append("Строк в файле: " + str(len(rows)))
@@ -51,6 +56,7 @@ if __name__ == "__main__":
     lines.append(f"Самый тёплый месяц в Ростове-на-Дону: {warmest_month} ({round(months_rostov[warmest_month], 1)} °C)")
     lines.append(f"Сочи теплее Мурманска на {round(diff, 1)} °C (средняя за год)")
     lines.append(f"Дней с осадками за год (все города): {rainy} из {len(rows)}")
+    lines.append(f"Средний суточный перепад (макс. минус средняя температура): {round(avg_amp, 1)} °C")
 
     lines.append("")
     lines.append("NumPy:")
